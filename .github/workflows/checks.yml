@@ -1,0 +1,27 @@
+name: Local demonstration checks
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest -q tests
+        working-directory: backend
+      - run: npm ci && npm test && npm run build && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Exercise PostgreSQL deployment and browser journey
+        shell: pwsh
+        run: |
+          ./scripts/setup-env.ps1
+          docker compose up --build -d
+          $env:DEMO_ADMIN_PASSWORD = ((Get-Content .env | Select-String '^DEMO_ADMIN_PASSWORD=').Line -split '=',2)[1]
+          for ($i=0; $i -lt 90; $i++) {
+            try { Invoke-RestMethod http://127.0.0.1:8000/openapi.json | Out-Null; break } catch { Start-Sleep 2 }
+          }
+          node frontend/tests/journey.mjs
+
