@@ -13,3 +13,4 @@
 |Deployment and handover|Docker build and Compose definitions, Windows setup, SQLite launcher, demo script and screenshots. Local Docker runtime verification remains open.|
 
 Implementation was committed in grouped milestones. Validation records document the executed suites across those milestones.
+The GitHub Actions workflow passed the full Compose and browser demonstration on Ubuntu 24.04. Verified run: https://github.com/nullviper1/NHI-Sentinel/actions/runs/48469182595

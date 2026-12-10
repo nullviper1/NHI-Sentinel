@@ -28,3 +28,6 @@ The API tests check denial without login, auditor and analyst permissions, expir
 
 During validation a TypeScript build initially failed because the DOM iterable definitions were missing. The production build succeeded after adding the library. The first native PostgreSQL browser attempt reached the URL before the server was ready. The repeated run waited for OpenAPI readiness and completed the journey. Genuine screenshots are in docs/screenshots.
 A separate run on Python 3.12.14 with freshly installed pinned requirements also passed all eight backend tests. Starlette emitted one TestClient/httpx deprecation warning. Docker Compose configuration validation completed successfully.
+
+## GitHub Actions and Docker Compose
+The [Ubuntu 24.04 run](https://github.com/nullviper1/NHI-Sentinel/actions/runs/48469182595) passed on application revision 887ec68096c4f0a6fac205e856a3eb203b1e4192. It installed dependencies on Python 3.12 and Node 22, executed the API and component tests, compiled the frontend, built the container, started PostgreSQL with Docker Compose and completed the browser demonstration. The first runner used Ubuntu 26.04, which Playwright 1.56.1 did not support. Pinning Ubuntu 24.04 corrected that environment mismatch. Windows Docker Desktop execution is still unverified.
